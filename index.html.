@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SN CHENO AI — Produtos e Fornecedores</title>
+<style>
+:root{--bg:#090b10;--panel:#121722;--panel2:#171f2c;--gold:#d8ad55;--gold2:#f2d38b;--text:#f4f2ed;--muted:#9aa4b2;--line:#273142;--green:#5fd19a;--red:#ff8585}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(135deg,#090b10,#101723);color:var(--text);font-family:Arial,sans-serif}
+header{padding:18px 5%;border-bottom:1px solid var(--line);background:#0b0e15;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.brand{font-weight:800;letter-spacing:1.5px;font-size:21px}.brand span{color:var(--gold)}.badge{border:1px solid #6c572d;color:var(--gold2);padding:7px 11px;border-radius:20px;font-size:11px}
+.layout{display:grid;grid-template-columns:220px 1fr;min-height:calc(100vh - 65px)}aside{padding:20px 13px;border-right:1px solid var(--line);background:#0d121b}
+.label{font-size:10px;color:var(--muted);letter-spacing:1.5px;margin:8px 12px 14px}nav button{display:block;width:100%;text-align:left;background:transparent;border:0;color:#c5ccd6;padding:13px 12px;border-radius:9px;margin:4px 0;font-size:14px;cursor:pointer}
+nav button.active,nav button:hover{background:#222b39;color:var(--gold2)}main{padding:28px 4%;max-width:1400px;width:100%;margin:auto}
+h1{font-size:27px;margin:0 0 7px}.sub{color:var(--muted);margin-bottom:22px;font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;margin-bottom:20px}.card{background:linear-gradient(145deg,var(--panel),#111722);border:1px solid var(--line);border-radius:14px;padding:18px}
+.kpi{color:var(--muted);font-size:12px}.value{font-size:24px;font-weight:750;margin:9px 0 3px;color:var(--gold)}.muted{color:var(--muted)}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}.tab{background:#202a39;color:var(--gold2);border:1px solid #39465a;border-radius:8px;padding:10px 14px;cursor:pointer}.tab.active{background:var(--gold);color:#17130b}
+.formgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 14px}.field{min-width:0}label{display:block;font-size:12px;color:var(--muted);margin-top:9px}
+input,select,textarea{background:#0c121c;border:1px solid var(--line);color:var(--text);padding:12px;border-radius:8px;width:100%;margin:7px 0 10px;font:inherit}textarea{min-height:70px;resize:vertical}
+.action{background:var(--gold);color:#17130b;border:0;border-radius:8px;padding:12px 16px;font-weight:750;cursor:pointer}.secondary{background:#202a39;color:var(--gold2);border:1px solid #39465a;border-radius:8px;padding:10px 13px;cursor:pointer}
+.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:8px}.notice{border:1px solid #6c572d;background:#211c12;color:#e8d4a8;padding:12px;border-radius:10px;font-size:12px;line-height:1.5;margin-top:14px}
+.tablewrap{overflow-x:auto;margin-top:15px}table{width:100%;border-collapse:collapse;min-width:650px;font-size:13px}th,td{text-align:left;padding:12px 10px;border-bottom:1px solid var(--line)}th{color:var(--gold2);font-weight:650}td{color:#e6e8ec}.empty{text-align:center;color:var(--muted);padding:22px}
+.pill{display:inline-block;border:1px solid #536176;border-radius:20px;padding:4px 8px;font-size:11px;color:var(--gold2)}
+.view{display:none}.view.active{display:block}.small{font-size:11px;color:var(--muted)}
+@media(max-width:800px){.layout{grid-template-columns:1fr}aside{border-right:0;border-bottom:1px solid var(--line);padding:9px}nav{display:flex;overflow:auto}nav button{min-width:max-content;width:auto}.label{display:none}.grid{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:560px){main{padding:22px 4%}.grid{grid-template-columns:1fr 1fr}.formgrid{grid-template-columns:1fr}h1{font-size:23px}.badge{font-size:9px}}
+</style></head>
+<body>
+<header><div class="brand">SN CHENO <span>AI</span></div><div class="badge">GESTÃO DE PRODUTOS · ANGOLA</div></header>
+<div class="layout">
+<aside><div class="label">MENU PRINCIPAL</div><nav>
+<button class="active" data-view="inicio">⌂ &nbsp; Visão geral</button>
+<button data-view="produtos">▣ &nbsp; Registar produtos</button>
+<button data-view="fornecedores">♙ &nbsp; Fornecedores</button>
+</nav></aside>
+<main>
+<section id="inicio" class="view active">
+<h1>Produtos e fornecedores</h1><div class="sub">Organiza os artigos que pretendes vender e os contactos de quem fornece.</div>
+<div class="grid">
+<div class="card"><div class="kpi">Produtos registados</div><div class="value" id="totalProdutos">0</div></div>
+<div class="card"><div class="kpi">Fornecedores registados</div><div class="value" id="totalFornecedores">0</div></div>
+<div class="card"><div class="kpi">Capital de teste</div><div class="value">100.000 Kz</div></div>
+</div>
+<div class="card"><h3>Próximo passo</h3><p class="muted">Regista primeiro o produto e depois o fornecedor. Assim poderemos comparar o custo de compra, transporte e preço de venda.</p>
+<div class="actions"><button class="action" onclick="show('produtos')">+ Registar produto</button><button class="secondary" onclick="show('fornecedores')">+ Registar fornecedor</button></div>
+<div class="notice">Nesta fase, os registos ficam guardados apenas neste navegador/dispositivo. Ainda não estão sincronizados com a internet nem com a Supabase. Não guardes palavras-passe ou dados bancários aqui.</div></div>
+</section>
+<section id="produtos" class="view">
+<h1>Registar produto</h1><div class="sub">Adiciona um produto para acompanhar custos e margem de lucro.</div>
+<div class="card"><form id="produtoForm">
+<div class="formgrid">
+<div class="field"><label>Nome do produto *</label><input id="pNome" required placeholder="Ex.: Aspirador portátil"></div>
+<div class="field"><label>Categoria</label><select id="pCategoria"><option>Casa e cozinha</option><option>Automóvel</option><option>Beleza e cuidados pessoais</option><option>Eletrónica e acessórios</option><option>Organização</option><option>Outros</option></select></div>
+<div class="field"><label>Fornecedor</label><input id="pFornecedor" placeholder="Nome do fornecedor"></div>
+<div class="field"><label>Custo de compra por unidade (Kz) *</label><input id="pCusto" type="number" min="0" required placeholder="15000"></div>
+<div class="field"><label>Transporte por unidade (Kz)</label><input id="pTransporte" type="number" min="0" value="0"></div>
+<div class="field"><label>Preço de venda pretendido (Kz)</label><input id="pVenda" type="number" min="0" placeholder="50000"></div>
+<div class="field"><label>Quantidade disponível / a testar</label><input id="pQtd" type="number" min="0" value="1"></div>
+<div class="field"><label>Link do produto ou anúncio</label><input id="pLink" type="url" placeholder="https://..."></div>
+</div>
+<label>Problema que resolve / observações</label><textarea id="pNotas" placeholder="Descreve a utilidade e o benefício do produto"></textarea>
+<div class="actions"><button class="action" type="submit">Guardar produto</button><button class="secondary" type="reset">Limpar formulário</button></div>
+</form></div>
+<div class="card" style="margin-top:16px"><h3>Produtos guardados</h3><div class="tablewrap"><table><thead><tr><th>Produto</th><th>Categoria</th><th>Custo + transporte</th><th>Venda</th><th>Lucro bruto estimado</th><th>Ação</th></tr></thead><tbody id="produtosTabela"><tr><td colspan="6" class="empty">Ainda não há produtos registados.</td></tr></tbody></table></div></div>
+</section>
+<section id="fornecedores" class="view">
+<h1>Registar fornecedor</h1><div class="sub">Guarda os dados comerciais necessários para comparar fornecedores.</div>
+<div class="card"><form id="fornecedorForm">
+<div class="formgrid">
+<div class="field"><label>Nome do fornecedor / empresa *</label><input id="fNome" required placeholder="Nome da loja ou empresa"></div>
+<div class="field"><label>País / cidade</label><input id="fLocal" placeholder="Ex.: China, Guangzhou"></div>
+<div class="field"><label>Contacto comercial</label><input id="fContacto" placeholder="WhatsApp ou telefone comercial"></div>
+<div class="field"><label>Plataforma</label><select id="fPlataforma"><option>Alibaba</option><option>AliExpress</option><option>1688</option><option>Fornecedor em Angola</option><option>Outro</option></select></div>
+<div class="field"><label>Preço / condição de compra</label><input id="fPreco" placeholder="Ex.: 15.000 Kz por unidade"></div>
+<div class="field"><label>Prazo estimado de envio</label><input id="fPrazo" placeholder="Ex.: 15 a 25 dias"></div>
+<div class="field"><label>Link da loja ou perfil</label><input id="fLink" type="url" placeholder="https://..."></div>
+<div class="field"><label>Estado da negociação</label><select id="fEstado"><option>Por contactar</option><option>Em negociação</option><option>Preço confirmado</option><option>Fornecedor testado</option></select></div>
+</div>
+<label>Notas</label><textarea id="fNotas" placeholder="MOQ, garantia, envio para Angola, condições..."></textarea>
+<div class="actions"><button class="action" type="submit">Guardar fornecedor</button><button class="secondary" type="reset">Limpar formulário</button></div>
+</form></div>
+<div class="card" style="margin-top:16px"><h3>Fornecedores guardados</h3><div class="tablewrap"><table><thead><tr><th>Fornecedor</th><th>Local</th><th>Plataforma</th><th>Preço / condição</th><th>Estado</th><th>Ação</th></tr></thead><tbody id="fornecedoresTabela"><tr><td colspan="6" class="empty">Ainda não há fornecedores registados.</td></tr></tbody></table></div></div>
+</section>
+</main></div>
+<script>
+const get=(k)=>JSON.parse(localStorage.getItem(k)||'[]');
+const set=(k,v)=>localStorage.setItem(k,JSON.stringify(v));
+function show(id){document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));document.getElementById(id).classList.add('active');document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.view===id))}
+document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>show(b.dataset.view)));
+const kz=n=>(Number(n)||0).toLocaleString('pt-PT')+' Kz';
+function render(){
+ const ps=get('sn_produtos'),fs=get('sn_fornecedores');
+ document.getElementById('totalProdutos').textContent=ps.length;document.getElementById('totalFornecedores').textContent=fs.length;
+ document.getElementById('produtosTabela').innerHTML=ps.length?ps.map((p,i)=>{let lucro=Number(p.venda)-Number(p.custo)-Number(p.transporte);return `<tr><td>${esc(p.nome)}</td><td>${esc(p.categoria)}</td><td>${kz(Number(p.custo)+Number(p.transporte))}</td><td>${kz(p.venda)}</td><td>${kz(lucro)}</td><td><button class="secondary" onclick="del('sn_produtos',${i})">Apagar</button></td></tr>`}).join(''):'<tr><td colspan="6" class="empty">Ainda não há produtos registados.</td></tr>';
+ document.getElementById('fornecedoresTabela').innerHTML=fs.length?fs.map((f,i)=>`<tr><td>${esc(f.nome)}</td><td>${esc(f.local)}</td><td>${esc(f.plataforma)}</td><td>${esc(f.preco)}</td><td><span class="pill">${esc(f.estado)}</span></td><td><button class="secondary" onclick="del('sn_fornecedores',${i})">Apagar</button></td></tr>`).join(''):'<tr><td colspan="6" class="empty">Ainda não há fornecedores registados.</td></tr>';
+}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function del(key,i){if(confirm('Queres apagar este registo?')){let a=get(key);a.splice(i,1);set(key,a);render()}}
+document.getElementById('produtoForm').addEventListener('submit',e=>{e.preventDefault();let p={nome:pNome.value,categoria:pCategoria.value,fornecedor:pFornecedor.value,custo:pCusto.value,transporte:pTransporte.value,venda:pVenda.value,qtd:pQtd.value,link:pLink.value,notas:pNotas.value};let a=get('sn_produtos');a.push(p);set('sn_produtos',a);e.target.reset();pTransporte.value=0;pQtd.value=1;render();alert('Produto guardado neste dispositivo.');});
+document.getElementById('fornecedorForm').addEventListener('submit',e=>{e.preventDefault();let f={nome:fNome.value,local:fLocal.value,contacto:fContacto.value,plataforma:fPlataforma.value,preco:fPreco.value,prazo:fPrazo.value,link:fLink.value,estado:fEstado.value,notas:fNotas.value};let a=get('sn_fornecedores');a.push(f);set('sn_fornecedores',a);e.target.reset();render();alert('Fornecedor guardado neste dispositivo.');});
+render();
